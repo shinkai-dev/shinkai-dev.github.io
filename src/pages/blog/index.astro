@@ -53,6 +53,22 @@ const archiveYears = [...archiveMap.values()]
 const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 ---
 
+<style is:global>
+  /* Pagefind 検索UIのダークテーマ（サイトの配色に合わせる） */
+  #search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: #38bdf8;
+    --pagefind-ui-text: #f5f5f5;
+    --pagefind-ui-background: #171717;
+    --pagefind-ui-border: #404040;
+    --pagefind-ui-tag: #262626;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-image-border-radius: 8px;
+    --pagefind-ui-font: Inter, 'Noto Sans JP', sans-serif;
+  }
+</style>
+
 <BaseLayout title="Blog | Shinkai" description="技術記事一覧。Qiita / Zenn のストック記事と独自技術メモ。">
   <div class="reveal">
     <h1 class="text-2xl font-bold mb-2">Blog</h1>
@@ -82,6 +98,10 @@ const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).pad
     </aside>
 
     <div class="min-w-0">
+      <div class="reveal mb-4" id="search-wrap">
+        <div id="search"></div>
+      </div>
+
       <div class="reveal mb-3 flex flex-wrap gap-2" id="source-filter">
         <button data-source="" class="source-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">すべて</button>
         <button data-source="qiita" class="source-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">Qiita</button>
@@ -213,4 +233,25 @@ const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).pad
     const details = activeBtn?.closest('details');
     if (details) details.open = true;
   }
+
+  // Pagefind 検索（ビルド時に生成される /_pagefind/ が必要。開発環境では検索ボックスを隠す）
+  (function () {
+    const wrap = document.getElementById('search-wrap');
+    if (!wrap) return;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/_pagefind/pagefind-ui.css';
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = '/_pagefind/pagefind-ui.js';
+    script.onload = () => {
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        translations: { placeholder: '記事を検索' },
+      });
+    };
+    script.onerror = () => { wrap.style.display = 'none'; };
+    document.head.appendChild(script);
+  })();
 </script>

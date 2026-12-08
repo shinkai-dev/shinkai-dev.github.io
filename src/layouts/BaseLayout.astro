@@ -9,6 +9,8 @@ export interface Props {
   ogImage?: string;
   /** 外部メディア転載記事の正規URL。指定時は canonical として出力する。 */
   canonical?: string;
+  /** true のとき検索エンジンに出さない（robots noindex）。内部運用ページ用。 */
+  noindex?: boolean;
 }
 
 const {
@@ -16,6 +18,7 @@ const {
   description = 'Shinkai の個人ポートフォリオ＆技術ブログ。個人開発プロダクトの紹介と、Qiita / Zenn のストック記事・独自技術メモのハブサイト。',
   ogImage = '/images/ogp.png',
   canonical,
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
@@ -30,6 +33,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

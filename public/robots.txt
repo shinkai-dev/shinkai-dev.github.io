@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shinkai-dev.github.io/sitemap-index.xml

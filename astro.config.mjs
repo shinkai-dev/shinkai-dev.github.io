@@ -20,7 +20,10 @@ export default defineConfig({
   // base はユーザーサイトのため不要（ルートで公開）
   integrations: [
     tailwind(),
-    sitemap(),
+    sitemap({
+      // 内部運用ページ（/sync/）は検索エンジンに出さない。
+      filter: (page) => !page.endsWith('/sync/'),
+    }),
   ],
   markdown: {
     shikiConfig: {

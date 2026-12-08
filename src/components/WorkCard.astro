@@ -14,6 +14,7 @@ export interface Props {
   marketplaceUrl?: string;
 }
 const { title, description, slug, tags = [], thumbnail, demoTitle, demoCaption, repoUrl, demoUrl, marketplaceUrl } = Astro.props;
+const imageLink = demoUrl ?? marketplaceUrl;
 ---
 
 <article class="card-hover rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
@@ -28,9 +29,15 @@ const { title, description, slug, tags = [], thumbnail, demoTitle, demoCaption, 
         {demoTitle && <strong class="text-neutral-900 dark:text-white">{demoTitle}</strong>}
         {demoCaption && <span>— {demoCaption}</span>}
       </figcaption>
-      <a href={thumbnail} target="_blank" rel="noopener noreferrer" class="demo-gif-wrap block">
-        <img src={thumbnail} alt={demoTitle ?? demoCaption ?? `${title} のデモ`} class="w-full rounded-lg object-cover" loading="lazy" />
-      </a>
+      {imageLink ? (
+        <a href={imageLink} target="_blank" rel="noopener noreferrer" class="demo-gif-wrap block">
+          <img src={thumbnail} alt={demoTitle ?? demoCaption ?? `${title} のデモ`} class="w-full rounded-lg object-cover" loading="lazy" />
+        </a>
+      ) : (
+        <span class="demo-gif-wrap block">
+          <img src={thumbnail} alt={demoTitle ?? demoCaption ?? `${title} のデモ`} class="w-full rounded-lg object-cover" loading="lazy" />
+        </span>
+      )}
     </figure>
   )}
   {tags.length > 0 && (
