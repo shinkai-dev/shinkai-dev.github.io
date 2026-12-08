@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tag from '../components/Tag.astro';
+
+// 掲載スキルは本人の回答によるもの（言語、クラウド、AIツール、データベース、
+// フレームワーク、経験領域、開発手法）。
+const languageSkills = ['TypeScript', 'Python', 'C#', 'Java', 'JavaScript', 'ASP.NET', 'VBA', 'SQL'];
+const cloudSkills = ['AWS', 'Azure'];
+const aiTools = ['Claude', 'GitHub Copilot', 'Hermes Agent', 'OpenRouter'];
+const databaseSkills = ['Oracle', 'SQL Server', 'MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'DynamoDB', 'HiRDB'];
+const frameworkSkills = ['C#.NET', 'VB.NET', 'Node.js', 'jQuery', 'React', 'Spring Framework', 'Spring Boot'];
+const experienceAreas = [
+  '大規模会員制Webサイト(BtoBtoC)の設計・開発・運用',
+  '公共系システムの開発',
+  '生成AIを活用したシステム開発',
+  '社内システム・業務効率化ツールの開発',
+  'データ連携・バッチ処理基盤の設計・構築',
+  '運用設計・リリース手順・障害対応フローの整備',
+];
+const methodologies = ['ウォーターフォール', 'アジャイル（スクラム開発）'];
+const internalActivities = [
+  { title: '生成AIワーキンググループ メンバー', description: '社内での生成AI活用方針、ノウハウ共有の検討、社内AIチャットボット作成に参加' },
+  { title: '知的資産報告書 執筆メンバー', description: '自社の技術・ノウハウ・人材などの強みを整理し、知的資産の言語化を進めている' },
+];
+---
+
+<BaseLayout title="About | Shinkai" description="プロフィール、スキル、経験領域、開発手法、社内活動について。">
+  <h1 class="text-2xl font-bold mb-2">About</h1>
+  <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-8">プロフィール、スキル、経験領域、開発手法、社内活動について。</p>
+
+  <section class="mb-10 reveal">
+    <div class="flex items-center gap-4">
+      <img
+        src="/images/avatar.png"
+        alt="Shinkai のアイコン"
+        width="76"
+        height="76"
+        class="h-[76px] w-[76px] rounded-full object-cover border border-neutral-200 dark:border-neutral-800"
+      />
+      <div>
+        <h2 class="text-xl font-bold">Shinkai（新海正明）</h2>
+        <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">システムエンジニア</p>
+      </div>
+    </div>
+    <p class="mt-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+      2009年からエンジニアとして働くシステムエンジニアです。
+    </p>
+    <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+      業務ではクラウド基盤の活用も含め、バックエンド開発・フロントエンド開発に携わっています。開発ではAIエージェントを活用し、実装・テスト・ドキュメント作成の効率化と品質向上に取り組んでいます。
+    </p>
+    <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+      個人では「自分の作業が少し楽になる小さなツール」を作り続けています。
+    </p>
+    <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+      学んだことは Qiita・Zenn に書き、このサイトに集約しています。東京出身・東京在住。
+    </p>
+  </section>
+
+  <section class="mb-10 reveal">
+    <h2 class="section-heading text-lg font-bold mb-4">Skills</h2>
+    <div class="gap-6 md:columns-2">
+      <div class="mb-6 break-inside-avoid">
+        <h3 class="skill-category mb-2 text-base font-bold text-neutral-200">言語</h3>
+        <ul class="space-y-2">
+          {languageSkills.map((skill) => (
+            <li>
+              <p class="text-sm">{skill}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mb-6 break-inside-avoid">
+        <h3 class="skill-category mb-2 text-base font-bold text-neutral-200">クラウド</h3>
+        <ul class="space-y-2">
+          {cloudSkills.map((skill) => (
+            <li>
+              <p class="text-sm">{skill}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mb-6 break-inside-avoid">
+        <h3 class="skill-category mb-2 text-base font-bold text-neutral-200">AIツール</h3>
+        <ul class="space-y-2">
+          {aiTools.map((skill) => (
+            <li>
+              <p class="text-sm">{skill}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mb-6 break-inside-avoid">
+        <h3 class="skill-category mb-2 text-base font-bold text-neutral-200">データベース</h3>
+        <ul class="space-y-2">
+          {databaseSkills.map((skill) => (
+            <li>
+              <p class="text-sm">{skill}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mb-6 break-inside-avoid">
+        <h3 class="skill-category mb-2 text-base font-bold text-neutral-200">フレームワーク</h3>
+        <ul class="space-y-2">
+          {frameworkSkills.map((skill) => (
+            <li>
+              <p class="text-sm">{skill}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-10 reveal">
+    <h2 class="section-heading text-lg font-bold mb-3">経験領域</h2>
+    <ul class="list-disc space-y-1 pl-5 text-sm text-neutral-600 dark:text-neutral-300">
+      {experienceAreas.map((area) => <li>{area}</li>)}
+    </ul>
+  </section>
+
+  <section class="mb-10 reveal">
+    <h2 class="section-heading text-lg font-bold mb-3">社内活動</h2>
+    <ul class="space-y-3">
+      {internalActivities.map((activity) => (
+        <li>
+          <p class="text-sm font-bold">{activity.title}</p>
+          <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{activity.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mb-10 reveal">
+    <h2 class="section-heading text-lg font-bold mb-3">開発手法</h2>
+    <div class="flex flex-wrap gap-2">
+      {methodologies.map((method) => <Tag label={method} />)}
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="flex flex-wrap gap-2">
+      <a class="pill-link pill-link-primary" href="https://github.com/shinkai-dev" target="_blank" rel="noopener noreferrer">GitHub @shinkai-dev</a>
+      <a class="pill-link" href="https://zenn.dev/shinkai_m" target="_blank" rel="noopener noreferrer">Zenn @shinkai_m</a>
+      <a class="pill-link" href="https://qiita.com/shinkai_" target="_blank" rel="noopener noreferrer">Qiita @shinkai_</a>
+      <a class="pill-link" href="https://marketplace.visualstudio.com/publishers/Shinkai" target="_blank" rel="noopener noreferrer">VS Code Marketplace</a>
+    </div>
+  </section>
+</BaseLayout>

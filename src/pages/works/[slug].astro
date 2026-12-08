@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.slug },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await work.render();
+---
+
+<BaseLayout title={`${work.data.title} | Works | Shinkai`} description={work.data.description}>
+  <article>
+    <p class="text-sm mb-4 reveal"><a href="/works">← Works 一覧に戻る</a></p>
+    <div class="reveal">
+      <h1 class="text-2xl md:text-3xl font-bold">{work.data.title}</h1>
+      <p class="mt-3 text-neutral-600 dark:text-neutral-300">{work.data.description}</p>
+    </div>
+
+    {work.data.thumbnail && (
+      <span class="demo-gif-wrap reveal mt-6 block">
+        <img src={work.data.thumbnail} alt={`${work.data.title} のスクリーンショット`} class="w-full rounded-lg" />
+      </span>
+    )}
+
+    {work.data.tags.length > 0 && (
+      <div class="mt-5 flex flex-wrap gap-2">
+        {work.data.tags.map((tag) => <Tag label={tag} />)}
+      </div>
+    )}
+
+    <div class="mt-5 flex flex-wrap gap-4 text-sm">
+      {work.data.demoUrl && <a href={work.data.demoUrl} target={work.data.demoUrl.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer">サイトに移動 ↗</a>}
+      {work.data.repoUrl && <a href={work.data.repoUrl} target="_blank" rel="noopener noreferrer">GitHub リポジトリ ↗</a>}
+      {work.data.marketplaceUrl && <a href={work.data.marketplaceUrl} target="_blank" rel="noopener noreferrer">ダウンロード（VS Code Marketplace） ↗</a>}
+    </div>
+
+    <div class="prose-custom mt-8 reveal">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

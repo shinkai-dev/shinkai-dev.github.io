@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import ArticleItem from '../components/ArticleItem.astro';
+import { getCollection } from 'astro:content';
+
+const works = (await getCollection('works'))
+  .filter((w) => w.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 5);
+
+const articles = (await getCollection('blog'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+---
+
+<BaseLayout title="Shinkai | ポートフォリオ＆技術ブログ">
+  <!-- 1. Hero / Profile（段階的フェードイン） -->
+  <section class="mb-14">
+    <div class="hero-item avatar-glow" style="animation-delay: 0s">
+      <img
+        src="/images/avatar.png"
+        alt="Shinkai のアイコン"
+        width="76"
+        height="76"
+        class="h-[76px] w-[76px] rounded-full object-cover border border-neutral-200 dark:border-neutral-800"
+      />
+    </div>
+    <h1 class="hero-item mt-5 text-[42px] leading-tight font-bold" style="animation-delay: 0.08s">Shinkai（新海正明）</h1>
+    <p class="hero-item mt-2 font-medium text-accent" style="animation-delay: 0.16s">システムエンジニア</p>
+    <p class="hero-item mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300" style="animation-delay: 0.24s">
+      業務ではクラウド基盤の活用も含め、バックエンド開発・フロントエンド開発に携わっています。開発ではAIエージェントを活用し、実装・テスト・ドキュメント作成の効率化と品質向上に取り組んでいます。
+    </p>
+    <p class="hero-item mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300" style="animation-delay: 0.28s">
+      個人では「自分の作業が少し楽になる小さなツール」を作り続けています。
+    </p>
+    <p class="hero-item mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300" style="animation-delay: 0.32s">
+      このサイトは制作物と、Qiita・Zenn に投稿した記事の全文をひとつに集めた、自分専用のブログ兼ポートフォリオです。
+    </p>
+    <ul class="hero-item mt-5 flex flex-wrap gap-2" style="animation-delay: 0.36s">
+      <li><a class="pill-link" href="https://github.com/shinkai-dev" target="_blank" rel="noopener noreferrer"><span class="dot"></span>GitHub · @shinkai-dev</a></li>
+      <li><a class="pill-link" href="https://qiita.com/shinkai_" target="_blank" rel="noopener noreferrer"><span class="dot"></span>Qiita · @shinkai_</a></li>
+      <li><a class="pill-link" href="https://zenn.dev/shinkai_m" target="_blank" rel="noopener noreferrer"><span class="dot"></span>Zenn · @shinkai_m</a></li>
+      <li><a class="pill-link" href="https://marketplace.visualstudio.com/publishers/Shinkai" target="_blank" rel="noopener noreferrer"><span class="dot"></span>VS Code Marketplace · Shinkai</a></li>
+    </ul>
+  </section>
+
+  <!-- 2. 公開しているプロダクト -->
+  <section class="mb-14 reveal">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="section-heading text-xl font-bold">公開しているプロダクト</h2>
+      <a href="/works" class="text-sm">すべて見る →</a>
+    </div>
+    {works.length > 0 ? (
+      <div class="grid grid-cols-1 gap-5">
+        {works.map((w, i) => (
+          <div class="reveal" style={`animation-delay: ${i * 0.08}s`}>
+            <WorkCard
+              title={w.data.title}
+              description={w.data.description}
+              slug={w.slug}
+              tags={w.data.tags}
+              thumbnail={w.data.thumbnail}
+              demoTitle={w.data.demoTitle}
+              demoCaption={w.data.demoCaption}
+              repoUrl={w.data.repoUrl}
+              demoUrl={w.data.demoUrl}
+              marketplaceUrl={w.data.marketplaceUrl}
+            />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="text-sm text-neutral-500">まだ featured の制作物がありません。</p>
+    )}
+  </section>
+
+  <!-- 3. 最新記事 -->
+  <section class="reveal">
+    <div class="flex items-baseline justify-between mb-2">
+      <h2 class="section-heading text-xl font-bold">最新記事</h2>
+      <a href="/blog" class="text-sm">記事一覧へ →</a>
+    </div>
+    {articles.length > 0 ? (
+      <div>
+        {articles.map((a, i) => (
+          <div class="reveal" style={`animation-delay: ${Math.min(i, 4) * 0.08}s`}>
+            <ArticleItem
+              title={a.data.title}
+              description={a.data.description}
+              slug={a.slug}
+              pubDate={a.data.pubDate}
+              tags={a.data.tags}
+              source={a.data.source}
+              sourceUrl={a.data.sourceUrl}
+            />
+          </div>
+        ))}
+        <div class="mt-4 text-right">
+          <a href="/blog" class="text-sm">記事一覧へ →</a>
+        </div>
+      </div>
+    ) : (
+      <p class="text-sm text-neutral-500">まだ記事がありません。</p>
+    )}
+  </section>
+</BaseLayout>

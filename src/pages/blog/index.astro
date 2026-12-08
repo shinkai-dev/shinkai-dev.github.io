@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleItem from '../../components/ArticleItem.astro';
+import { getCollection } from 'astro:content';
+
+// 絞り込み: /blog?tag=TypeScript&source=qiita&month=2026-11 （静的生成のため、クライアント側で絞り込む）
+const allArticles = (await getCollection('blog'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const allTags = [...new Set(allArticles.flatMap((a) => a.data.tags))].sort();
+
+// タグをカテゴリ別に分ける（117件のタグを全81件から集計して分類）。
+// 新規タグが増えてどのカテゴリにも属さない場合は「その他」に回す。
+const tagCategories: Array<{ label: string; tags: string[] }> = [
+  { label: '言語', tags: ['Python', 'Python3', 'JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS', 'ECMAScript'] },
+  { label: 'AI・機械学習', tags: ['AI', '生成AI', 'AIエージェント', 'LLM', '機械学習', 'AI駆動開発', 'RAG', '自然言語処理', 'データサイエンス', 'データ分析', 'Kaggle', 'word2vec', '分散表現', 'ベクトル', 'vectorsearch', 'ClaudeCode', 'GitHubCopilot', 'Jev', 'TypeSafe'] },
+  { label: 'クラウド・インフラ', tags: ['AWS', 'Cloud', 'S3', 'CloudFront', 'APIGateway', 'AmazonCertificateManager', 'AmazonElasticsearchService', 'ElasticBeanstalk', 'Elasticsearch', 'lambda', 'サーバレス', 'クラウドネイティブ', 'マネージドサービス', 'container', 'Docker', 'kubernetes', 'CICD', '継続的インテグレーション', '継続的デリバリー', '証明書'] },
+  { label: 'Web・開発', tags: ['Web', 'frontend', 'Webアプリケーション', 'SPA', 'シングルページアプリケーション', 'WebView', 'Webスクレイピング', 'BeautifulSoup', 'Requests', 'pandas', 'Node.js', 'Markdown', 'VSCode', 'VS Code', 'ログ', '個人開発', '設計', 'アーキテクチャ', 'オブジェクト指向', '単一責任の原則', 'マイクロサービス', 'マイクロサービスアーキテクチャ', 'テスト', 'Database', 'IndexedDB', 'screenwakelockapi', 'YouTubeAPI', 'YouTube', 'GoogleAnalytics', 'SEO', 'Google', 'Googleサイト', 'Twitter', 'Excel', 'Windows', 'UX', 'Design', 'font', 'Webフォント', 'Headroom', 'enum', 'Security', 'ハッシュ', 'password', '暗号化', 'VPN', '脆弱性', 'Tech'] },
+  { label: 'その他', tags: ['初心者', '初心者向け', '新人プログラマ応援', '新人教育', 'OJT', 'ペアプログラミング', 'プログラミング初心者', 'スキルアップ', 'オンライン学習', 'Udemy', '働き方', 'テレワーク', 'チームビルディング', 'キャリア', '評価指標', 'ポエム', 'ネタ', 'アニメ', 'ホームページ', '情報収集', 'Qiita15th', 'ニュース'] },
+];
+const categorized = new Set(tagCategories.flatMap((c) => c.tags));
+const leftoverTags = allTags.filter((t) => !categorized.has(t));
+const displayCategories = tagCategories
+  .map((c) => ({ label: c.label, tags: c.tags.filter((t) => allTags.includes(t)) }))
+  .filter((c) => c.tags.length > 0);
+if (leftoverTags.length > 0) {
+  const other = displayCategories.find((c) => c.label === 'その他');
+  if (other) other.tags.push(...leftoverTags);
+  else displayCategories.push({ label: 'その他', tags: leftoverTags });
+}
+
+// 年・月アーカイブ：公開日から年→月で集計（新しい順）
+const archiveMap = new Map<string, { year: number; month: number; count: number }>();
+for (const a of allArticles) {
+  const year = a.data.pubDate.getFullYear();
+  const month = a.data.pubDate.getMonth() + 1;
+  const key = `${year}-${String(month).padStart(2, '0')}`;
+  const entry = archiveMap.get(key);
+  if (entry) entry.count += 1;
+  else archiveMap.set(key, { year, month, count: 1 });
+}
+const archiveYears = [...archiveMap.values()]
+  .sort((a, b) => b.year - a.year || b.month - a.month)
+  .reduce<Array<{ year: number; months: Array<{ key: string; month: number; count: number }> }>>((acc, cur) => {
+    const last = acc[acc.length - 1];
+    const key = `${cur.year}-${String(cur.month).padStart(2, '0')}`;
+    if (last && last.year === cur.year) last.months.push({ key, month: cur.month, count: cur.count });
+    else acc.push({ year: cur.year, months: [{ key, month: cur.month, count: cur.count }] });
+    return acc;
+  }, []);
+
+const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<BaseLayout title="Blog | Shinkai" description="技術記事一覧。Qiita / Zenn のストック記事と独自技術メモ。">
+  <div class="reveal">
+    <h1 class="text-2xl font-bold mb-2">Blog</h1>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">開発の中で得た学びや解決策を、備忘録を兼ねて公開しています。</p>
+  </div>
+
+  <div class="md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-8 md:items-start">
+    <aside class="reveal mb-6 md:mb-0 md:sticky md:top-20" aria-label="年・月アーカイブ">
+      <h2 class="text-sm font-bold mb-3">アーカイブ</h2>
+      <div class="mb-3">
+        <button data-month="" class="archive-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">すべて（{allArticles.length}件）</button>
+      </div>
+      <div class="flex flex-col gap-4 md:gap-4">
+        {archiveYears.map((group) => (
+          <div>
+            <p class="text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1.5">{group.year}年</p>
+            <ul class="flex flex-wrap gap-1.5 md:flex-col md:items-start md:gap-1">
+              {group.months.map((m) => (
+                <li>
+                  <button data-month={m.key} class="archive-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">{m.month}月（{m.count}件）</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </aside>
+
+    <div class="min-w-0">
+      <div class="reveal mb-3 flex flex-wrap gap-2" id="source-filter">
+        <button data-source="" class="source-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">すべて</button>
+        <button data-source="qiita" class="source-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">Qiita</button>
+        <button data-source="zenn" class="source-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">Zenn</button>
+      </div>
+
+      <div class="reveal mb-6" id="tag-filter">
+        <details id="tag-filter-outer" class="rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <summary class="cursor-pointer px-3 py-2 text-sm font-bold">タグで絞り込む（{allTags.length}）</summary>
+          <div class="px-3 pb-3">
+            <button data-tag="" class="tag-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">すべて</button>
+            {displayCategories.map((cat) => (
+              <details class="mt-2 rounded-xl border border-neutral-200 dark:border-neutral-800">
+                <summary class="cursor-pointer px-3 py-2 text-sm font-bold">{cat.label}（{cat.tags.length}）</summary>
+                <div class="flex flex-wrap gap-2 px-3 pb-3">
+                  {cat.tags.map((tag) => (
+                    <button data-tag={tag} class="tag-filter-btn inline-block rounded-full border border-neutral-300 dark:border-neutral-700 px-2.5 py-0.5 text-xs">{tag}</button>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </details>
+      </div>
+
+      <p id="active-tag" class="hidden mb-4 text-sm"></p>
+
+      <div id="article-list">
+        {allArticles.map((a, i) => (
+          <div class="article-row reveal" data-tags={a.data.tags.join(',')} data-source={a.data.source} data-month={monthKey(a.data.pubDate)} style={`animation-delay: ${Math.min(i, 8) * 0.05}s`}>
+            <ArticleItem
+              title={a.data.title}
+              description={a.data.description}
+              slug={a.slug}
+              pubDate={a.data.pubDate}
+              tags={a.data.tags}
+              source={a.data.source}
+              sourceUrl={a.data.sourceUrl}
+            />
+          </div>
+        ))}
+      </div>
+      <p id="no-results" class="hidden text-sm text-neutral-500">該当する記事がありません。</p>
+
+      <div class="reveal mt-10 border-t border-neutral-200 dark:border-neutral-800 pt-6 text-sm text-neutral-600 dark:text-neutral-300">
+        <p>
+          <a href="/sync" class="pill-link">記事の追加・同期の仕組み →</a>
+        </p>
+        <p class="mt-4">ここには Qiita の全75件と Zenn の全6件、計81件を載せています。</p>
+        <ul class="mt-3 flex flex-wrap gap-4">
+          <li><a href="https://qiita.com/shinkai_" target="_blank" rel="noopener noreferrer">Qiitaのプロフィール ↗</a></li>
+          <li><a href="https://zenn.dev/shinkai_m" target="_blank" rel="noopener noreferrer">Zennのプロフィール ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const params = new URLSearchParams(location.search);
+  let currentTag = params.get('tag') ?? '';
+  let currentSource = params.get('source') ?? '';
+  let currentMonth = params.get('month') ?? '';
+  const rows = [...document.querySelectorAll('.article-row')];
+  const noResults = document.getElementById('no-results');
+  const activeTag = document.getElementById('active-tag');
+
+  function paintButtons(selector, attr, value) {
+    document.querySelectorAll(selector).forEach((btn) => {
+      const isActive = btn.dataset[attr] === value;
+      btn.style.fontWeight = isActive ? '700' : '';
+      btn.style.background = isActive ? 'var(--accent)' : '';
+      btn.style.color = isActive ? '#fff' : '';
+    });
+  }
+
+  function monthLabel(key) {
+    const [y, m] = key.split('-');
+    return `${y}年${parseInt(m, 10)}月`;
+  }
+
+  function applyFilter() {
+    let visible = 0;
+    rows.forEach((row) => {
+      const tags = (row.dataset.tags || '').split(',').filter(Boolean);
+      const showTag = !currentTag || tags.includes(currentTag);
+      const showSource = !currentSource || row.dataset.source === currentSource;
+      const showMonth = !currentMonth || row.dataset.month === currentMonth;
+      const show = showTag && showSource && showMonth;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (noResults) noResults.classList.toggle('hidden', visible > 0);
+    const parts = [];
+    if (currentSource) parts.push(currentSource === 'qiita' ? 'Qiita' : currentSource === 'zenn' ? 'Zenn' : currentSource);
+    if (currentTag) parts.push(`タグ「${currentTag}」`);
+    if (currentMonth) parts.push(monthLabel(currentMonth));
+    if (activeTag) {
+      activeTag.classList.toggle('hidden', parts.length === 0);
+      if (parts.length > 0) activeTag.textContent = `${parts.join('・')}で絞り込み中 × クリックで解除`;
+    }
+    paintButtons('.tag-filter-btn', 'tag', currentTag);
+    paintButtons('.source-filter-btn', 'source', currentSource);
+    paintButtons('.archive-btn', 'month', currentMonth);
+    const url = new URL(location.href);
+    if (currentTag) url.searchParams.set('tag', currentTag); else url.searchParams.delete('tag');
+    if (currentSource) url.searchParams.set('source', currentSource); else url.searchParams.delete('source');
+    if (currentMonth) url.searchParams.set('month', currentMonth); else url.searchParams.delete('month');
+    history.replaceState(null, '', url);
+  }
+
+  document.querySelectorAll('.tag-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { currentTag = btn.dataset.tag || ''; applyFilter(); });
+  });
+  document.querySelectorAll('.source-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { currentSource = btn.dataset.source || ''; applyFilter(); });
+  });
+  document.querySelectorAll('.archive-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { currentMonth = btn.dataset.month || ''; applyFilter(); });
+  });
+  activeTag?.addEventListener('click', () => { currentTag = ''; currentSource = ''; currentMonth = ''; applyFilter(); });
+  applyFilter();
+
+  // ?tag=xxx で遷移してきたときは、外側のアコーディオンと、そのタグを含むカテゴリを開いた状態にする
+  if (currentTag) {
+    const outer = document.getElementById('tag-filter-outer');
+    if (outer) outer.open = true;
+    const activeBtn = document.querySelector(`.tag-filter-btn[data-tag="${CSS.escape(currentTag)}"]`);
+    const details = activeBtn?.closest('details');
+    if (details) details.open = true;
+  }
+</script>

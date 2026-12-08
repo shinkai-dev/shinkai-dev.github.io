@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Works | Shinkai" description="Shinkai の個人開発プロダクト一覧。ツール、VS Code 拡張機能、Web アプリ。">
+  <div class="reveal">
+    <h1 class="text-2xl font-bold mb-2">Works</h1>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-8">公開中のプロダクトの一覧です。</p>
+  </div>
+
+  {works.length > 0 ? (
+    <div class="grid grid-cols-1 gap-5">
+      {works.map((w, i) => (
+        <div class="reveal" style={`animation-delay: ${i * 0.08}s`}>
+          <WorkCard
+            title={w.data.title}
+            description={w.data.description}
+            slug={w.slug}
+            tags={w.data.tags}
+            thumbnail={w.data.thumbnail}
+            demoTitle={w.data.demoTitle}
+            demoCaption={w.data.demoCaption}
+            repoUrl={w.data.repoUrl}
+            demoUrl={w.data.demoUrl}
+            marketplaceUrl={w.data.marketplaceUrl}
+          />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="text-sm text-neutral-500">まだ制作物がありません。</p>
+  )}
+</BaseLayout>

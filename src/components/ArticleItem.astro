@@ -1,0 +1,43 @@
+---
+import Tag from './Tag.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  pubDate: Date;
+  tags?: string[];
+  source: 'qiita' | 'zenn' | 'note' | 'original';
+  sourceUrl?: string;
+}
+const { title, description, slug, pubDate, tags = [], source } = Astro.props;
+
+const badge: Record<string, string> = {
+  qiita: 'Qiita',
+  zenn: 'Zenn',
+  note: 'note',
+  original: 'Original',
+};
+const y = pubDate.getFullYear();
+const m = String(pubDate.getMonth() + 1).padStart(2, '0');
+const d = String(pubDate.getDate()).padStart(2, '0');
+const fmt = `${y}.${m}.${d}`;
+---
+
+<article class="border-b border-neutral-200 dark:border-neutral-800 py-5 first:pt-0">
+  <div class="flex items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+    <div class="flex items-center gap-2">
+      <time datetime={pubDate.toISOString()}>{fmt}</time>
+      <span class="rounded bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 font-medium">{badge[source]}</span>
+    </div>
+  </div>
+  <h3 class="mt-2 text-lg font-bold leading-snug">
+    <a href={`/blog/${slug}`} class="text-neutral-900 dark:text-white">{title}</a>
+  </h3>
+  <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300 line-clamp-2">{description}</p>
+  {tags.length > 0 && (
+    <div class="mt-2 flex flex-wrap gap-2">
+      {tags.map((tag) => <Tag label={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} />)}
+    </div>
+  )}
+</article>

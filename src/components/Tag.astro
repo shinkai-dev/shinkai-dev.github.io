@@ -1,0 +1,15 @@
+---
+export interface Props {
+  label: string;
+  href?: string;
+}
+const { label, href } = Astro.props;
+const cls =
+  'inline-block rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-[#1f1f1f] px-2.5 py-1 text-xs leading-none text-neutral-600 dark:text-neutral-300 transition-colors hover:border-[rgba(56,189,248,0.5)]';
+---
+
+{href ? (
+  <a href={href} class={cls}>{label}</a>
+) : (
+  <span class={cls}>{label}</span>
+)}

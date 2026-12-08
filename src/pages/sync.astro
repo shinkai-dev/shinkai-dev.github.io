@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="記事の追加・同期 | Shinkai" description="ブログ記事の追加・同期の仕組み。Qiita / Zenn の記事を全文転記して載せる方法。">
+  <h1 class="reveal text-2xl font-bold mb-2">記事の追加・同期</h1>
+  <p class="reveal text-sm text-neutral-500 dark:text-neutral-400 mb-8">このサイトは自分専用のブログ兼ポートフォリオです。記事は Qiita / Zenn の実記事を全文転記して載せます。</p>
+
+  <div class="prose-custom reveal">
+    <h2>掲載ルール</h2>
+    <ul>
+      <li>Qiita の全75件と Zenn の全6件、計81件すべてを載せています（2026-12-07 時点）。</li>
+      <li>各記事の投稿日は元記事の公開日（執筆日）そのままです。記事本文は全文を転記します。</li>
+      <li>本文の先頭には目立たない注記（「本記事はQiitaに投稿されています」）を入れます。canonical は元記事URLのままです。</li>
+      <li>画像は元記事の外部URLのまま参照します（ローカルには落としません）。</li>
+    </ul>
+
+    <h2>方法1: 同期する（npm run sync）</h2>
+    <p>Qiita / Zenn の公開記事をすべて取得して、<code>src/content/blog/</code> を同期します。</p>
+    <pre><code>npm run sync</code></pre>
+    <ul>
+      <li>Qiita 全件＋Zenn 全件が対象です。</li>
+      <li>新しい記事はファイルを作成し、既存の記事は本文を全文で更新します。</li>
+      <li>公開が取り下げられた Qiita / Zenn 記事のファイルは削除します（何を削除したかログに出ます）。手書きの original 記事は触りません。</li>
+      <li><strong>注意: 既存ファイルの手書き編集は同期で上書きされます。</strong>手書きの変更を残したい記事は <code>source: original</code> にするか、同期対象外にしてください。</li>
+    </ul>
+
+    <h2>方法2: 1件だけ追加する（npm run add-article）</h2>
+    <p>Qiita / Zenn の記事URLを1つ指定して、その記事だけを追加します。</p>
+    <pre><code>npm run add-article -- https://qiita.com/shinkai_/items/003029234e387db00e45
+npm run add-article -- https://zenn.dev/shinkai_m/articles/91a1635539453e</code></pre>
+    <ul>
+      <li>すでに同じ記事のファイルがある場合は上書きせず、「既に存在します」と出して終了します。</li>
+    </ul>
+
+    <h2>方法3: 手動でファイルを作る</h2>
+    <ol>
+      <li><code>src/content/blog/</code> に新しい Markdown ファイルを作る。ファイル名は <code>YYYY-MM-DD-slug.md</code>（日付は元記事の公開日＝執筆日、slug は Qiita の記事IDまたは Zenn の slug）。</li>
+      <li>既存の記事ファイルを1つコピーして書き換えるのが確実です。</li>
+      <li>本文の先頭に注記を1行入れ、そのあとに全文を転記します。</li>
+      <li><code>npm run dev</code> で <code>http://localhost:4321</code> を開き、一覧と詳細を確認します。</li>
+      <li><code>npm run build</code> が成功することを確認します。</li>
+      <li>コミットして <code>main</code> へ push します。push すると GitHub Actions が自動でビルド・デプロイします（約1〜2分）。</li>
+    </ol>
+    <pre><code>git add src/content/blog/
+git commit -m "docs: add new article"
+git push origin main</code></pre>
+
+    <h2>記事の Frontmatter</h2>
+    <pre><code>---
+title: "記事タイトル"
+description: "記事の要約（一覧カードおよびOGPのdescriptionに使用）"
+pubDate: 2026-12-06          # 元記事の公開日（執筆日）そのまま
+updatedDate: 2026-12-07       # 任意
+tags: ["TypeScript", "Astro", "VSCode"]
+source: "zenn"                  # "qiita" | "zenn" | "note" | "original"
+sourceUrl: "https://zenn.dev/..." # 外部記事URL（sourceがoriginal以外の場合に設定）
+draft: false                    # trueの場合は本番ビルドから除外
+---</code></pre>
+    <p>転載記事（<code>source</code> が <code>original</code> 以外）の場合、<code>sourceUrl</code> が <code>&lt;link rel="canonical"&gt;</code> として出力されます。</p>
+    <p>本文の形式は次の通りです。元記事へのリンクは本文には書きません（本文先頭の注記と canonical で元記事を示します）。</p>
+    <pre><code>&gt; 本記事は [Qiita](https://qiita.com/shinkai_) に投稿されています。
+
+（ここから記事本文の全文）</code></pre>
+  </div>
+
+  <p class="reveal mt-10 text-sm"><a href="/blog">← Blog 一覧に戻る</a></p>
+</BaseLayout>

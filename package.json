@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2",
+    "remark-directive": "^4.0.0",
+    "unist-util-visit": "^5.2.0"
+  },
+  "description": "個人ポートフォリオ＆技術ブログ（Astro + TypeScript + Tailwind CSS + GitHub Pages）",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/tailwind": "^6.0.2",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3"
+  },
+  "name": "shinkai-dev.github.io",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro check && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "sync": "node scripts/sync-articles.mjs",
+    "add-article": "node scripts/add-article.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

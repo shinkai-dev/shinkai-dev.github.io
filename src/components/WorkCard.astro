@@ -1,0 +1,47 @@
+---
+import Tag from './Tag.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  tags?: string[];
+  thumbnail?: string;
+  demoTitle?: string;
+  demoCaption?: string;
+  repoUrl?: string;
+  demoUrl?: string;
+  marketplaceUrl?: string;
+}
+const { title, description, slug, tags = [], thumbnail, demoTitle, demoCaption, repoUrl, demoUrl, marketplaceUrl } = Astro.props;
+---
+
+<article class="card-hover rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+  <h3 class="text-lg font-bold">
+    <a href={`/works/${slug}`} class="text-neutral-900 dark:text-white">{title}</a>
+  </h3>
+  <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{description}</p>
+  {thumbnail && (
+    <figure class="mt-4">
+      <figcaption class="mb-2 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-300">
+        <span class="rounded-full border border-neutral-700 px-2 py-0.5 text-xs font-medium text-neutral-400">デモGIF</span>
+        {demoTitle && <strong class="text-neutral-900 dark:text-white">{demoTitle}</strong>}
+        {demoCaption && <span>— {demoCaption}</span>}
+      </figcaption>
+      <a href={thumbnail} target="_blank" rel="noopener noreferrer" class="demo-gif-wrap block">
+        <img src={thumbnail} alt={demoTitle ?? demoCaption ?? `${title} のデモ`} class="w-full rounded-lg object-cover" loading="lazy" />
+      </a>
+    </figure>
+  )}
+  {tags.length > 0 && (
+    <div class="mt-3 flex flex-wrap gap-2">
+      {tags.map((tag) => <Tag label={tag} />)}
+    </div>
+  )}
+  <div class="mt-4 flex flex-wrap gap-4 text-sm">
+    {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+    {demoUrl && <a href={demoUrl} target="_blank" rel="noopener noreferrer">サイトに移動 ↗</a>}
+    {marketplaceUrl && <a href={marketplaceUrl} target="_blank" rel="noopener noreferrer">ダウンロード（Marketplace） ↗</a>}
+    <a href={`/works/${slug}`}>詳細を見る →</a>
+  </div>
+</article>

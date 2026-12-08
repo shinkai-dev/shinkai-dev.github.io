@@ -1,0 +1,22 @@
+---
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const linkCls = (href: string) =>
+  `rounded-full px-3 py-1.5 text-sm transition-colors ${
+    isActive(href)
+      ? 'bg-neutral-800 font-bold text-white'
+      : 'text-neutral-400 hover:text-white'
+  }`;
+---
+
+<header class="sticky top-0 z-50 border-b border-neutral-800 bg-[#171717]/80 backdrop-blur">
+  <div class="container-narrow flex h-[62px] items-center justify-between">
+    <a href="/" class="text-lg font-bold text-white no-underline">shinkai<span class="text-accent">.dev</span></a>
+    <nav class="flex items-center gap-1" aria-label="メインナビゲーション">
+      <a href="/" class={linkCls('/')}>Home</a>
+      <a href="/works" class={linkCls('/works')}>Works</a>
+      <a href="/blog" class={linkCls('/blog')}>Blog</a>
+      <a href="/about" class={linkCls('/about')}>About</a>
+    </nav>
+  </div>
+</header>

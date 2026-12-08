@@ -1,0 +1,426 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   テーマ: ダークモードのみ（余白を活かしたモダンでミニマルなデザイン）
+   ライトモード・切替UI・切替ロジックは廃止。`<html class="dark">` を常に付ける
+   ため、Tailwind の dark: バリアントは常に適用される。
+   背景はニュートラルな暗色、アクセントは落ち着いた青〜シアン系1色。
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #171717;
+  --fg: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #262626;
+  --accent: #38bdf8;
+  --code-bg: #1f2937;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  /* 英数字は Inter、日本語は Noto Sans JP。読めなければシステムフォントへ。 */
+  font-family: "Inter", "Noto Sans JP", system-ui, -apple-system,
+    "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: 0.01em;
+}
+
+/* キーボード操作の視認性：フォーカス時はアクセント色のリング */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* 最大コンテンツ幅 880px の1カラム */
+.container-narrow {
+  max-width: 880px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+a {
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.85);
+  color: #0f172a;
+}
+
+/* ---- セクション見出し：控えめなアクセント色の小さな四角 ---- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.section-heading::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ---- Skillsのカテゴリ名の下の短い細い青線（習熟度バーではない） ---- */
+.skill-category::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 4px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* ---- ヒーロー：アバターの後ろの控えめなグローとリング ---- */
+.avatar-glow {
+  position: relative;
+  width: fit-content;
+}
+.avatar-glow::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 68%);
+  filter: blur(6px);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.avatar-glow img {
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.35),
+    0 0 28px rgba(56, 189, 248, 0.14);
+}
+
+/* ---- アニメーション（プレビュー版の動きに揃える） ---- */
+/* フェードアップの基本形。要素は初期状態では表示されたままにし、
+   IntersectionObserver が画面に入る直前で .in を付けたときだけ、
+   fill backwards で from（opacity: 0）からのアニメーションを再生する。
+   これにより .in が付かないまま opacity:0 で残ることはない。 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ヒーローの段階的フェードイン（ページ表示時に順番に再生） */
+.hero-item {
+  animation: fade-up 0.6s ease-out backwards;
+}
+
+/* スクロールでのフェードアップ（.reveal に .in が付いたら再生） */
+.reveal.in {
+  animation: fade-up 0.6s ease-out backwards;
+}
+
+/* カードのホバー: 穏やかに持ち上がり、影と罫線色が変わる */
+.card-hover {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(56, 189, 248, 0.07);
+  border-color: rgba(56, 189, 248, 0.45);
+  /* ホバー時の青い枠を太くする（border-box のため外形は変わらない） */
+  border-width: 2px;
+}
+
+/* デモGIFのわずかな拡大（カードのホバー時、または画像自体のホバー時） */
+.demo-gif-wrap {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.demo-gif-wrap img {
+  transition: transform 0.35s ease;
+}
+.card-hover:hover .demo-gif-wrap img,
+.demo-gif-wrap:hover img {
+  transform: scale(1.02);
+}
+
+/* 枠付きピル型リンク（ヒーローのSNSリンク、About下部のボタン） */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.pill-link:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: #1c2530;
+  text-decoration: none;
+}
+.pill-link .dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.pill-link-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f172a;
+  font-weight: 700;
+}
+.pill-link-primary:hover {
+  background: #7dd3fc;
+  border-color: #7dd3fc;
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+}
+.pill-link-primary .dot {
+  background: #0f172a;
+}
+
+/* 動きを減らす設定の場合はアニメーションを無効化 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- コールアウト（Qiita の :::note / Zenn の :::message） ---- */
+.prose-custom .callout {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.5rem;
+  background: #1c1c1c;
+}
+.prose-custom .callout p {
+  margin: 0.5rem 0;
+}
+.prose-custom .callout p:first-of-type {
+  margin-top: 0.25rem;
+}
+.prose-custom .callout p:last-of-type {
+  margin-bottom: 0.25rem;
+}
+.prose-custom .callout .callout-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.prose-custom .callout-info {
+  border-left-color: #38bdf8;
+}
+.prose-custom .callout-warn {
+  border-left-color: #facc15;
+}
+.prose-custom .callout-warn .callout-label {
+  color: #facc15;
+}
+.prose-custom .callout-alert {
+  border-left-color: #f87171;
+}
+.prose-custom .callout-alert .callout-label {
+  color: #f87171;
+}
+
+/* ---- リンクカード（記事本文中の裸URLをカード化） ---- */
+.prose-custom .link-card {
+  display: block;
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #1c1c1c;
+  color: var(--fg);
+  text-decoration: none;
+}
+.prose-custom .link-card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  text-decoration: none;
+}
+.prose-custom .link-card-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.prose-custom .link-card-desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.prose-custom .link-card-domain {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* 記事本文：読みやすさ重視。行間 1.9、見出しの階層にメリハリ。 */
+.prose-custom {
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+.prose-custom h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+}
+.prose-custom h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 80px;
+}
+.prose-custom h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 2.25rem 0 0.75rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--accent);
+  scroll-margin-top: 80px;
+}
+.prose-custom h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 1.75rem 0 0.5rem;
+  scroll-margin-top: 80px;
+}
+.prose-custom p {
+  margin: 1.1rem 0;
+}
+.prose-custom ul,
+.prose-custom ol {
+  margin: 1.1rem 0;
+  padding-left: 1.5rem;
+}
+.prose-custom ul {
+  list-style: disc;
+}
+.prose-custom ol {
+  list-style: decimal;
+}
+.prose-custom li {
+  margin: 0.4rem 0;
+  line-height: 1.9;
+}
+.prose-custom li > p {
+  margin: 0.4rem 0;
+}
+.prose-custom a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(56, 189, 248, 0.45);
+}
+.prose-custom a:hover {
+  text-decoration-color: var(--accent);
+}
+.prose-custom strong {
+  color: #f3f4f6;
+}
+.prose-custom hr {
+  margin: 2.5rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+.prose-custom blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #1c1c1c;
+  color: var(--muted);
+}
+.prose-custom blockquote p {
+  margin: 0.5rem 0;
+}
+.prose-custom code:not(pre code) {
+  background: var(--code-bg);
+  border: 1px solid #374151;
+  border-radius: 0.25rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+}
+.prose-custom pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose-custom img {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.prose-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.prose-custom th {
+  background: #1f1f1f;
+  font-weight: 700;
+}
+.prose-custom th,
+.prose-custom td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
