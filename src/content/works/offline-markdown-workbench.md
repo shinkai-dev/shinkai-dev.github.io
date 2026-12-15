@@ -2,7 +2,7 @@
 title: "Offline Markdown Workbench"
 description: "完全オフラインで動くローカルMarkdownビューアー。Chrome / Edgeで index.html を開くだけで起動し、Mermaidや表の操作、検索、目次、テーマ切替ができます。"
 featured: false
-order: 6
+order: 7
 tags: ["HTML", "JavaScript", "Markdown"]
 repoUrl: "https://github.com/shinkai-dev/offline-markdown-workbench"
 ---

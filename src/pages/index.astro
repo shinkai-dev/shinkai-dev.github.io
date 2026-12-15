@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 const works = (await getCollection('works'))
   .filter((w) => w.data.featured)
   .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 5);
+  .slice(0, 6);
 
 const articles = (await getCollection('blog'))
   .filter((a) => !a.data.draft)
@@ -15,7 +15,7 @@ const articles = (await getCollection('blog'))
   .slice(0, 5);
 ---
 
-<BaseLayout title="Shinkai | ポートフォリオ＆技術ブログ">
+<BaseLayout title="Shinkai（新海正明） | ポートフォリオ＆技術ブログ">
   <!-- 1. Hero / Profile（段階的フェードイン） -->
   <section class="mb-14">
     <div class="hero-item avatar-glow" style="animation-delay: 0s">

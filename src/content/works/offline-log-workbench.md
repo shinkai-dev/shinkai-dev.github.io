@@ -2,7 +2,7 @@
 title: "Offline Log Workbench"
 description: "ブラウザで動く軽量ログビューアー。タイムスタンプの自動検出、経過時間の分析、レベル・キーワードによるフィルタ、並べ替え、パフォーマンス統計ができます。"
 featured: false
-order: 7
+order: 8
 tags: ["HTML", "JavaScript", "Log"]
 repoUrl: "https://github.com/shinkai-dev/offline-log-workbench"
 ---

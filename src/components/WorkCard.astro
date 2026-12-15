@@ -25,7 +25,7 @@ const imageLink = demoUrl ?? marketplaceUrl;
   {thumbnail && (
     <figure class="mt-4">
       <figcaption class="mb-2 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-300">
-        <span class="rounded-full border border-neutral-700 px-2 py-0.5 text-xs font-medium text-neutral-400">デモGIF</span>
+        <span class="rounded-full border border-neutral-700 px-2 py-0.5 text-xs font-medium text-neutral-400">{thumbnail.endsWith('.gif') ? 'デモGIF' : 'デモ'}</span>
         {demoTitle && <strong class="text-neutral-900 dark:text-white">{demoTitle}</strong>}
         {demoCaption && <span>— {demoCaption}</span>}
       </figcaption>

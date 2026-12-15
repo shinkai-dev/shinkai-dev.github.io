@@ -2,7 +2,7 @@
 
 Astro + TypeScript（strict）+ Tailwind CSS + Shiki で構築した、個人ポートフォリオ＆技術ブログのハブサイト。GitHub Pages + GitHub Actions で自動デプロイします。
 
-- トップ: Hero / Profile ＋ 公開しているプロダクト（5件）＋ 最新記事（5件）
+- トップ: Hero / Profile ＋ 公開しているプロダクト（6件）＋ 最新記事（5件）
 - `/works`・`/works/[slug]`: 個人開発プロダクト一覧・詳細
 - `/blog`・`/blog/[slug]`: 記事一覧（タグ絞り込み・掲載元バッジ）・詳細（自動生成 ToC・canonical・元記事リンク）
 - `/about`: プロフィール
@@ -35,7 +35,7 @@ Qiita / Zenn の公開記事をすべて取得して `src/content/blog/` を同�
 npm run sync
 ```
 
-- Qiita 全件＋Zenn 全件が対象です（2026-12-07 時点で計81件）。
+- Qiita 全件＋Zenn 全件が対象です（2026-12-14 時点で計82件）。
 - 新しい記事はファイルを作成し、既存の記事は本文を全文で更新します。
 - 公開が取り下げられた Qiita / Zenn 記事のファイルは削除します（何を削除したかログに出ます）。手書きの original 記事は触りません。
 - **注意: 既存ファイルの手書き編集は同期で上書きされます。** 手書きの変更を残したい記事は `source: original` にするか、同期対象外にしてください。
@@ -95,7 +95,7 @@ draft: false                    # trueの場合は本番ビルドから除外
 
 `src/content/blog/` にはサンプルではなく実記事を載せています。
 
-- Qiita の全75件（https://qiita.com/shinkai_）＋ Zenn の全6件（https://zenn.dev/shinkai_m）の計81件すべてを載せています。
+- Qiita の全76件（https://qiita.com/shinkai_）＋ Zenn の全6件（https://zenn.dev/shinkai_m）の計82件すべてを載せています。
 - 各記事の投稿日（`pubDate`）は元記事の公開日（執筆日）そのままです。記事本文は全文を転記します。
 - 画像は元記事の外部URLのまま参照します（ローカルには落としません）。
 
@@ -168,7 +168,7 @@ Astro 5系で動作確認済み（2026-12-06）。主要バージョンは以下
 | `astro.config.mjs` の `site` | `https://shinkai-dev.github.io/` で解決済み。プロジェクトサイト（`https://shinkai-dev.github.io/<repo>/`）の場合は `base: '/<repo>'` のコメントアウトも外すこと。独自ドメインの場合は `site` を独自ドメインにし、`public/CNAME` を追加すること |
 | `src/pages/index.astro` | Hero の名前・SNS リンクは解決済み（GitHub / Qiita / Zenn / VS Code Marketplace）。note / X のアカウントは載せない方針。肩書きは「システムエンジニア」、自己紹介文は本人の回答をもとにした下書きで反映済み（2026-12-06）。 |
 | `src/pages/about.astro` | SNS リンクは解決済み。経歴は一旦非掲載で対応済み（2026-12-06）。自己紹介文は下書き（本人が直す予定）。肩書きは「システムエンジニア」、スキルは TypeScript / Python / C# / Java・AWS / Azure、居住地は東京で反映済み |
-| `src/content/blog/*.md` | 実記事を全文転記済み（2026-12-07）。Qiita 全75件＋Zenn 全6件の計81件。投稿日は元記事の公開日。`npm run sync` で同期、`npm run add-article -- <URL>` で個別追加できる。note / X のアカウントリンクはサイトに載せない方針 |
-| `src/content/works/*.md` | Logical Forest（思考の森）＋ VS Code 拡張機能4つ（Markdown / Log / Note / CSV Workbench S）＋ブラウザ版 offline 3件の計8件。代表GIF（トップ・一覧）＋2枚目のGIF（詳細ページ）は各 README 掲載のもの（`shinkai-dev/cdn` 配下の外部URL、ローカル同梱なし）を参照 |
+| `src/content/blog/*.md` | 実記事を全文転記済み（2026-12-14）。Qiita 全76件＋Zenn 全6件の計82件。投稿日は元記事の公開日。`npm run sync` で同期、`npm run add-article -- <URL>` で個別追加できる。note / X のアカウントリンクはサイトに載せない方針 |
+| `src/content/works/*.md` | Logical Forest（思考の森）＋ VS Code 拡張機能4つ（Markdown / Log / Note / CSV Workbench S）＋ QUADRA ARCANA（クアドラ・アルカナ）＋ブラウザ版 offline 3件の計9件。代表GIF（トップ・一覧）＋2枚目のGIF（詳細ページ）は各 README 掲載のもの（`shinkai-dev/cdn` 配下の外部URL、ローカル同梱なし）を参照 |
 | `public/images/` | `avatar.png`（Hero アイコン）、`ogp.png`（OGP 画像）を実画像に差し替え（詳しくは `public/images/README.md`）。制作物サムネイルは外部デモGIF参照のためローカル画像は不要 |
 | `public/favicon.svg` | `S` の文字・色は仮のものです。好みのアイコンに差し替え可 |
