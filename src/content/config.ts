@@ -28,6 +28,7 @@ const works = defineCollection({
     demoUrl: z.string().optional(),
     marketplaceUrl: z.string().url().optional(),
     thumbnail: z.string().optional(),
+    thumbnail2: z.string().optional(),
     demoTitle: z.string().optional(),
     demoCaption: z.string().optional(),
   }),
