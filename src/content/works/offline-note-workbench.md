@@ -2,7 +2,7 @@
 title: "Offline Note Workbench"
 description: "ブラウザで動くMarkdownノートブック。ノートはブラウザのIndexedDBに保存され、クラウドやファイルには残りません。ライブプレビュー、タグ、ピン、全文検索、履歴・ゴミ箱、バックアップがあります。"
 featured: false
-order: 8
+order: 9
 tags: ["HTML", "JavaScript", "Markdown"]
 repoUrl: "https://github.com/shinkai-dev/offline-note-workbench"
 ---
