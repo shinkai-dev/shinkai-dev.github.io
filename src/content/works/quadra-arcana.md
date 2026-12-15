@@ -7,6 +7,7 @@ tags: ["HTML", "JavaScript", "ゲーム"]
 repoUrl: "https://github.com/shinkai-dev/quadra-arcana"
 demoUrl: "https://shinkai-dev.github.io/quadra-arcana/"
 thumbnail: "https://raw.githubusercontent.com/shinkai-dev/cdn/main/web-apps/quadra-arcana/quadra-arcana-top.png"
+thumbnail2: "https://raw.githubusercontent.com/shinkai-dev/cdn/main/web-apps/quadra-arcana/quadra-arcana.gif"
 demoTitle: "Card Battle"
 demoCaption: "3×3の盤面にカードを置いて勝負"
 ---
