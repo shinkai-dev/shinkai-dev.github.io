@@ -15,7 +15,7 @@ export interface Props {
 
 const {
   title,
-  description = 'Shinkai の個人ポートフォリオ＆技術ブログ。個人開発プロダクトの紹介と、Qiita / Zenn のストック記事・独自技術メモのハブサイト。',
+  description = 'Shinkai（新海正明）の個人ポートフォリオ＆技術ブログ。個人開発プロダクトの紹介と、Qiita / Zenn のストック記事・独自技術メモのハブサイト。',
   ogImage = '/images/ogp.png',
   canonical,
   noindex = false,
@@ -24,6 +24,35 @@ const {
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://shinkai-dev.github.io/').toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
+
+// 検索エンジンに「新海正明＝Shinkai＝このサイト＋各アカウント」を同一人物として伝える構造化データ。
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://shinkai-dev.github.io/#person',
+      name: '新海正明',
+      alternateName: 'Shinkai',
+      url: 'https://shinkai-dev.github.io/',
+      jobTitle: 'システムエンジニア',
+      sameAs: [
+        'https://github.com/shinkai-dev',
+        'https://qiita.com/shinkai_',
+        'https://zenn.dev/shinkai_m',
+        'https://marketplace.visualstudio.com/publishers/Shinkai',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://shinkai-dev.github.io/#website',
+      name: 'Shinkai（新海正明） | ポートフォリオ＆技術ブログ',
+      url: 'https://shinkai-dev.github.io/',
+      inLanguage: 'ja',
+      author: { '@id': 'https://shinkai-dev.github.io/#person' },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -46,6 +75,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
     <!-- フォント: 英数字は Inter、日本語は Noto Sans JP。読めない環境ではシステムフォントにフォールバックする。 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

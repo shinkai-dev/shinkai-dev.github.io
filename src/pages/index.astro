@@ -53,24 +53,29 @@ const articles = (await getCollection('blog'))
       <a href="/works" class="text-sm">すべて見る →</a>
     </div>
     {works.length > 0 ? (
-      <div class="grid grid-cols-1 gap-5">
-        {works.map((w, i) => (
-          <div class="reveal" style={`animation-delay: ${i * 0.08}s`}>
-            <WorkCard
-              title={w.data.title}
-              description={w.data.description}
-              slug={w.slug}
-              tags={w.data.tags}
-              thumbnail={w.data.thumbnail}
-              thumbnail2={w.data.thumbnail2}
-              demoTitle={w.data.demoTitle}
-              demoCaption={w.data.demoCaption}
-              repoUrl={w.data.repoUrl}
-              demoUrl={w.data.demoUrl}
-              marketplaceUrl={w.data.marketplaceUrl}
-            />
-          </div>
-        ))}
+      <div>
+        <div class="grid grid-cols-1 gap-5">
+          {works.map((w, i) => (
+            <div class="reveal" style={`animation-delay: ${i * 0.08}s`}>
+              <WorkCard
+                title={w.data.title}
+                description={w.data.description}
+                slug={w.slug}
+                tags={w.data.tags}
+                thumbnail={w.data.thumbnail}
+                thumbnail2={w.data.thumbnail2}
+                demoTitle={w.data.demoTitle}
+                demoCaption={w.data.demoCaption}
+                repoUrl={w.data.repoUrl}
+                demoUrl={w.data.demoUrl}
+                marketplaceUrl={w.data.marketplaceUrl}
+              />
+            </div>
+          ))}
+        </div>
+        <div class="mt-4 text-right">
+          <a href="/works" class="text-sm">公開しているプロダクトをすべて見る →</a>
+        </div>
       </div>
     ) : (
       <p class="text-sm text-neutral-500">まだ featured の制作物がありません。</p>
@@ -81,7 +86,6 @@ const articles = (await getCollection('blog'))
   <section class="reveal">
     <div class="flex items-baseline justify-between mb-2">
       <h2 class="section-heading text-xl font-bold">最新記事</h2>
-      <a href="/blog" class="text-sm">記事一覧へ →</a>
     </div>
     {articles.length > 0 ? (
       <div>
