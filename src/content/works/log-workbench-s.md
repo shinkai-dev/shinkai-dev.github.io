@@ -1,7 +1,7 @@
 ---
 title: "Log Workbench S"
 description: "ローカルでログを分析・検査する VS Code 用ツール。大量のログ行を絞り込み、並べ替えて読めます。"
-featured: true
+featured: false
 order: 3
 tags: ["JavaScript", "HTML", "VS Code Extension", "Log"]
 repoUrl: "https://github.com/shinkai-dev/log-workbench-s"
