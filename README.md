@@ -169,6 +169,6 @@ Astro 5系で動作確認済み（2026-12-06）。主要バージョンは以下
 | `src/pages/index.astro` | Hero の名前・SNS リンクは解決済み（GitHub / Qiita / Zenn / VS Code Marketplace）。note / X のアカウントは載せない方針。肩書きは「システムエンジニア」、自己紹介文は本人の回答をもとにした下書きで反映済み（2026-12-06）。 |
 | `src/pages/about.astro` | SNS リンクは解決済み。経歴は一旦非掲載で対応済み（2026-12-06）。自己紹介文は下書き（本人が直す予定）。肩書きは「システムエンジニア」、スキルは TypeScript / Python / C# / Java・AWS / Azure、居住地は東京で反映済み |
 | `src/content/blog/*.md` | 実記事を全文転記済み（2026-12-29）。Qiita 全79件＋Zenn 全8件の計87件。投稿日は元記事の公開日。`npm run sync` で同期、`npm run add-article -- <URL>` で個別追加できる。note / X のアカウントリンクはサイトに載せない方針 |
-| `src/content/works/*.md` | Logical Forest（思考の森）＋ VS Code 拡張機能4つ（Markdown / Log / Note / CSV Workbench S）＋ QUADRA ARCANA（クアドラ・アルカナ）＋ブラウザ版 offline 3件の計9件。代表GIF（トップ・一覧）＋2枚目のGIF（詳細ページ）は各 README 掲載のもの（`shinkai-dev/cdn` 配下の外部URL、ローカル同梱なし）を参照 |
+| `src/content/works/*.md` | Logical Forest（思考の森）＋ VS Code 拡張機能4つ（Markdown / Log / Note / CSV Workbench S）＋ QUADRA ARCANA（クアドラ・アルカナ）＋ブラウザ版 offline 4件の計10件。代表GIF（トップ・一覧）＋2枚目のGIF（詳細ページ）は各 README 掲載のもの（`shinkai-dev/cdn` 配下の外部URL、ローカル同梱なし）を参照 |
 | `public/images/` | `avatar.png`（Hero アイコン）、`ogp.png`（OGP 画像）を実画像に差し替え（詳しくは `public/images/README.md`）。制作物サムネイルは外部デモGIF参照のためローカル画像は不要 |
 | `public/favicon.svg` | `S` の文字・色は仮のものです。好みのアイコンに差し替え可 |
