@@ -13,6 +13,9 @@ const articles = (await getCollection('blog'))
   .filter((a) => !a.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 5);
+
+const worksTotal = (await getCollection('works')).length;
+const articlesTotal = (await getCollection('blog')).filter((a) => !a.data.draft).length;
 ---
 
 <BaseLayout title="Shinkai（新海正明） | ポートフォリオ＆技術ブログ">
@@ -72,8 +75,8 @@ const articles = (await getCollection('blog'))
             </div>
           ))}
         </div>
-        <div class="mt-4 text-right">
-          <a href="/works" class="text-sm">公開しているプロダクトをすべて見る →</a>
+        <div class="mt-6 text-right">
+          <a href="/works" class="inline-block rounded-md border border-sky-400/40 px-4 py-2 text-sm font-medium transition hover:border-sky-400 hover:bg-sky-400/10">公開しているプロダクトをすべて見る（全{worksTotal}件）→</a>
         </div>
       </div>
     ) : (
@@ -101,8 +104,8 @@ const articles = (await getCollection('blog'))
             />
           </div>
         ))}
-        <div class="mt-4 text-right">
-          <a href="/blog" class="text-sm">記事一覧へ →</a>
+        <div class="mt-6 text-right">
+          <a href="/blog" class="inline-block rounded-md border border-sky-400/40 px-4 py-2 text-sm font-medium transition hover:border-sky-400 hover:bg-sky-400/10">記事一覧へ（全{articlesTotal}件）→</a>
         </div>
       </div>
     ) : (
